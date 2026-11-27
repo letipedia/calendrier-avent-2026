@@ -49,7 +49,7 @@ cases.forEach((uneCase) => {
         // Afficher un message au clic
         uneCase.addEventListener("click", (evenement) => {
             evenement.preventDefault();
-            alert("🔒 Patience, agente ! Cette case n'est pas encore accessible. Reviens le jour indiqué pour poursuivre ta mission !");
+            alert("🔒 Patience ! Cette case n'est pas encore accessible. Reviens le jour indiqué pour poursuivre l'aventure !");
         });
     }
 });
