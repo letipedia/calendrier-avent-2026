@@ -1,0 +1,324 @@
+
+/* ===================================
+   PALETTE DE COULEURS
+=================================== */
+
+:root {
+    --vert: #477653;
+    --saumon: #C75B60;
+    --rose: #E5BD70;
+    --gris: #66594F;
+    --blanc-fume: #F7F3EA;
+}
+
+/* ===================================
+   STYLE GENERAL
+=================================== */
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background-color: var(--blanc-fume);
+    color: var(--gris);
+}
+
+/* ===================================
+   EN-TETE
+=================================== */
+
+header {
+    background-color: var(--vert);
+    border-radius: 18px;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    text-align: center;
+    box-sizing: border-box;
+    max-width: 800px;
+    margin: 40px auto 20px;
+}
+
+header h1,
+header p {
+    color: var(--blanc-fume);
+    margin: 5px 0;
+}
+
+/* ===================================
+   GRILLE DU CALENDRIER
+=================================== */
+
+.calendrier {
+    max-width: 800px;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+/* ===================================
+   CASES
+=================================== */
+
+.case {
+    aspect-ratio: 1 / 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: var(--vert);
+    border: 3px solid var(--vert);
+    border-radius: 18px;
+
+    color: var(--gris);
+    font-size: 2em;
+    font-weight: bold;
+    text-decoration: none;
+
+    transition: 0.2s;
+}
+
+/* Alternance des couleurs des cases */
+.case:nth-child(3n + 1) {
+    background-color: var(--saumon);
+    border-color: var(--saumon);
+}
+
+.case:nth-child(3n + 2) {
+    background-color: var(--rose);
+    border-color: var(--rose);
+}
+
+/* Survol des cases */
+
+.case:hover {
+    background-color: var(--saumon);
+    border-color: var(--saumon);
+    color: white;
+    transform: scale(1.05);
+    cursor: pointer;
+}
+
+
+/* ===================================
+   PAGE D'UN JOUR
+=================================== */
+
+.page-jour {
+    max-width: 700px;
+    margin: 30px auto;
+}
+
+/* Blocs de contenu */
+
+.bloc-contenu {
+    background-color: white;
+    border: 2px solid var(--rose);
+    border-radius: 18px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.bloc-contenu h2 {
+    color: var(--vert);
+    font-size: 1.3em;
+}
+
+.bloc-contenu p {
+    line-height: 1.6;
+}
+
+#histoire {
+  white-space: pre-line;
+  line-height: 1.6;
+  text-align: justify;
+}
+
+/* Champ de réponse */
+
+.bloc-contenu input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    margin: 10px 0;
+    border: 2px solid var(--saumon);
+    border-radius: 10px;
+    font-size: 1em;
+}
+
+/* Bouton de vérification */
+
+.bloc-contenu button {
+    background-color: var(--vert);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-size: 1em;
+    cursor: pointer;
+}
+
+.bloc-contenu button:hover {
+    opacity: 0.85;
+}
+
+/* Message de réponse */
+
+#message {
+    font-weight: bold;
+    color: var(--vert);
+}
+
+/* Bloc cadeau */
+
+.bloc-cadeau {
+    background-color: var(--rose);
+    border: 3px solid var(--saumon);
+    border-radius: 18px;
+    padding: 20px;
+    margin: 25px 0;
+    text-align: center;
+}
+
+.bloc-cadeau h2 {
+    color: var(--vert);
+}
+
+.bloc-cadeau strong {
+    display: block;
+    font-size: 2.5em;
+    color: var(--gris);
+    margin-top: 10px;
+}
+
+/* Bouton retour */
+
+.bouton-retour {
+    display: inline-block;
+    background-color: var(--saumon);
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.bouton-retour:hover {
+    background-color: var(--vert);
+}
+
+.image-enigme {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+    margin: 15px auto;
+    border-radius: 10px;
+    }
+
+.message-succes {
+  white-space: pre-line !important;
+  line-height: 1.6;
+  text-align: justify;
+}
+
+.image-histoire {
+    display: block;
+    width: 100%;
+    max-width: 550px;
+    height: auto;
+    margin: 20px auto;
+    border-radius: 12px;
+}
+
+/* Adaptation téléphone */
+
+@media (max-width: 500px) {
+
+    .page-jour {
+        margin: 10px auto;
+    }
+
+    .bloc-contenu,
+    .bloc-cadeau {
+        padding: 15px;
+    }
+
+}
+
+
+/* Bloc anecdote */
+.bloc-anecdote {
+  background-color: #e8f3eb;
+  border-left: 5px solid #2E8B57;
+}
+
+/* Bloc blague */
+.bloc-blague {
+  background-color: #fff0f1;
+  border-left: 5px solid #FA8072;
+}
+
+.reponse-blague {
+  font-weight: bold;
+  color: #2E8B57;
+  margin-top: 12px;
+}
+
+
+/* Bloc défi */
+.bloc-defi {
+  background-color: #fff4df;
+  border-left: 5px solid #FA8072;
+}
+
+/* Bloc activité */
+.bloc-activite {
+  background-color: #f0eaf5;
+  border-left: 5px solid #2E8B57;
+}
+
+/* Cases déjà accessibles */
+.case.ouverte {
+    cursor: pointer;
+}
+
+/* Cases pas encore accessibles */
+.case.verrouillee {
+    background-color: #D3D3D3;
+    border-color: #A9A9A9;
+    color: #696969;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+/* Petit cadenas devant le numéro */
+.case.verrouillee::before {
+    content: "🔒";
+    display: block;
+    font-size: 1.2em;
+    margin-bottom: 5px;
+}
+
+/* ===================================
+   ADAPTATION AUX TELEPHONES
+=================================== */
+
+@media (max-width: 500px) {
+
+    .calendrier {
+        gap: 10px;
+    }
+
+    .case {
+        font-size: 1.5em;
+        border-radius: 12px;
+    }
+
+    header h1 {
+        font-size: 1.5em;
+    }
+
+
+}

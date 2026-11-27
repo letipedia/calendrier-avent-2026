@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mon calendrier de l'Avent</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="page-jour">
+
+        <!-- En-tête du jour -->
+        <header>
+            <h1 id="titre-jour">Jour ...</h1>
+        </header>
+
+        <!-- Histoire -->
+        <section class="bloc-contenu">
+            <h2>📖 Histoire du jour</h2>
+            <p id="histoire"></p>
+        </section>
+
+
+        <div id="complements"></div>
+
+        <!-- Cadeau -->
+        <section class="bloc-cadeau">
+            <h2>🎁 Cadeau du jour</h2>
+            <p>Tu peux ouvrir le cadeau numéro :</p>
+            <strong id="numero-cadeau"></strong>
+        </section>
+
+        <!-- Retour au calendrier -->
+        <a href="index.html" class="bouton-retour">
+            ← Retour au calendrier
+        </a>
+
+    </main>
+
+    <!-- Chargement des données des jours -->
+    <script src="jours.js"></script>
+
+    <script>
+
+        const parametres = new URLSearchParams(window.location.search);
+        const numeroJour = parametres.get("jour");
+        const contenu = jours[numeroJour];
+
+        if (contenu) {
+        // Afficher le titre
+        document.getElementById("titre-jour").textContent =
+            "Jour " + numeroJour + " - " + contenu.titre;
+
+        // Afficher l'histoire
+        document.getElementById("histoire").textContent =
+            contenu.histoire;
+
+        // Afficher une éventuelle illustration de l'histoire
+        if (contenu.imageHistoire) {
+            const image = document.createElement("img");
+            image.src = contenu.imageHistoire;
+            image.alt = "Illustration de l'histoire";
+            image.className = "image-histoire";
+
+            document.getElementById("histoire").after(image);
+        }
+
+
+        // Afficher les contenus complémentaires
+        const zoneComplements = document.getElementById("complements");
+
+        if (contenu.complements) {
+        contenu.complements.forEach(complement => {
+
+            const bloc = document.createElement("section");
+            bloc.className = "bloc-contenu";
+
+            const titre = document.createElement("h2");
+            titre.textContent = complement.titre;
+            bloc.appendChild(titre);
+
+            // ÉNIGME
+            if (complement.type === "enigme") {
+
+            const texte = document.createElement("p");
+            texte.textContent = complement.contenu;
+            bloc.appendChild(texte);
+            
+            if (complement.image) {
+                const image = document.createElement("img");
+                image.src = complement.image;
+                image.alt = "Illustration de l'énigme";
+                image.className = "image-enigme";
+                bloc.appendChild(image);
+                }
+
+            const reponse = document.createElement("input");
+            reponse.type = "text";
+            reponse.placeholder = "Écris ta réponse ici";
+
+            const bouton = document.createElement("button");
+            bouton.textContent = "Vérifier ma réponse";
+
+            const message = document.createElement("p");
+            message.className = "message-succes";
+            bouton.addEventListener("click", () => {
+                const saisie = reponse.value.trim().toLowerCase();
+                const solution = complement.reponse.trim().toLowerCase();
+
+                if (saisie === solution) {
+                message.textContent = complement.messageSucces || "Bravo ! C'est la bonne réponse ! 🎉";
+                } else {
+                message.textContent = complement.messageErreur || "Ce n'est pas tout à fait ça. Essaie encore !";
+                }
+            });
+
+            bloc.appendChild(reponse);
+            bloc.appendChild(bouton);
+            bloc.appendChild(message);
+            }
+
+            // RECETTE
+            else if (complement.type === "recette") {
+
+            const texte = document.createElement("p");
+            texte.textContent = complement.contenu;
+            bloc.appendChild(texte);
+            // Afficher l'image de la recette si elle existe
+            if (complement.image) {
+                const image = document.createElement("img");
+                image.src = complement.image;
+                image.alt = "Illustration de l'activité";
+                image.className = "image-enigme";
+                bloc.appendChild(image);
+            }
+            const titreIngredients = document.createElement("h3");
+            titreIngredients.textContent = "🧺 Ingrédients";
+            bloc.appendChild(titreIngredients);
+
+            const listeIngredients = document.createElement("ul");
+
+            complement.ingredients.forEach(ingredient => {
+                const element = document.createElement("li");
+                element.textContent = ingredient;
+                listeIngredients.appendChild(element);
+            });
+
+            bloc.appendChild(listeIngredients);
+
+            const titrePreparation = document.createElement("h3");
+            titrePreparation.textContent = "👩‍🍳 Préparation";
+            bloc.appendChild(titrePreparation);
+
+            const listePreparation = document.createElement("ol");
+
+            complement.preparation.forEach(etape => {
+                const element = document.createElement("li");
+                element.textContent = etape;
+                listePreparation.appendChild(element);
+            });
+
+            bloc.appendChild(listePreparation);
+            }
+
+            // ANECDOTE
+            else if (complement.type === "anecdote") {
+
+            bloc.classList.add("bloc-anecdote");
+
+            const texte = document.createElement("p");
+            texte.textContent = complement.contenu;
+            bloc.appendChild(texte);
+            }
+
+            // BLAGUE
+            else if (complement.type === "blague") {
+
+            bloc.classList.add("bloc-blague");
+
+            const question = document.createElement("p");
+            question.textContent = complement.contenu;
+            bloc.appendChild(question);
+
+            const reponse = document.createElement("p");
+            reponse.textContent = complement.reponse;
+            reponse.className = "reponse-blague";
+            bloc.appendChild(reponse);
+            }
+
+            // DÉFI
+            else if (complement.type === "defi") {
+
+            bloc.classList.add("bloc-defi");
+
+            const texteDefi = document.createElement("p");
+            texteDefi.textContent = complement.contenu;
+            bloc.appendChild(texteDefi);
+
+            if (complement.messageSucces) {
+                const message = document.createElement("p");
+                message.textContent = complement.messageSucces;
+                message.className = "message-succes";
+                bloc.appendChild(message);
+            }
+            }
+
+            // ACTIVITÉ
+            else if (complement.type === "activite") {
+
+            bloc.classList.add("bloc-activite");
+            // Afficher l'image de l'activité si elle existe
+            if (complement.image) {
+                const image = document.createElement("img");
+                image.src = complement.image;
+                image.alt = "Illustration de l'activité";
+                image.className = "image-enigme";
+                bloc.appendChild(image);
+            }
+            const titreMateriel = document.createElement("h3");
+            titreMateriel.textContent = "🧺 Matériel nécessaire";
+            bloc.appendChild(titreMateriel);
+
+            const listeMateriel = document.createElement("ul");
+
+            complement.materiel.forEach(element => {
+                const li = document.createElement("li");
+                li.textContent = element;
+                listeMateriel.appendChild(li);
+            });
+
+            bloc.appendChild(listeMateriel);
+
+            const titreEtapes = document.createElement("h3");
+            titreEtapes.textContent = "✨ Les étapes";
+            bloc.appendChild(titreEtapes);
+
+            const listeEtapes = document.createElement("ol");
+
+            complement.etapes.forEach(etape => {
+                const li = document.createElement("li");
+                li.textContent = etape;
+                listeEtapes.appendChild(li);
+            });
+
+            bloc.appendChild(listeEtapes);
+            }
+
+            zoneComplements.appendChild(bloc);
+        });
+        }
+
+
+        // Afficher le numéro du cadeau
+        const blocCadeau = document.querySelector(".bloc-cadeau");
+
+        if (contenu.cadeau) {
+            document.getElementById("numero-cadeau").textContent =
+            contenu.cadeau;
+        } else {
+            blocCadeau.style.display = "none";
+        }
+
+        } else {
+        document.getElementById("titre-jour").textContent =
+            "Jour " + numeroJour;
+
+        document.getElementById("histoire").textContent =
+            "Le contenu de cette journée n'est pas encore disponible.";
+
+        document.querySelector(".bloc-cadeau").style.display = "none";
+        }
+
+        
+
+    </script>
+
+</body>
+
+</html>
