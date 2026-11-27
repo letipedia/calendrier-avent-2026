@@ -14,6 +14,8 @@ let dernierJour = 0;
 
 console.log("DATE SIMULÉE :", aujourdHui);
 console.log("DERNIER JOUR ACCESSIBLE :", dernierJour);
+console.log("DERNIER JOUR ACCESSIBLE :", dernierJour);
+
 
 if (periodeAvent) {
     dernierJour = jour;
