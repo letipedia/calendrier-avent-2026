@@ -12,6 +12,9 @@ const periodeAvent = mois === 11 && aujourdHui.getFullYear() === 2026;
 // Déterminer le dernier jour accessible
 let dernierJour = 0;
 
+console.log("DATE SIMULÉE :", aujourdHui);
+console.log("DERNIER JOUR ACCESSIBLE :", dernierJour);
+
 if (periodeAvent) {
     dernierJour = jour;
 } else if (aujourdHui > new Date(2026, 11, 24)) {
